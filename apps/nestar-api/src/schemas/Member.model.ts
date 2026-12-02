@@ -40,7 +40,7 @@ const MemberScheme = new Schema(
 			type: String,
 			default: '',
 		},
-		memberAddres: {
+		memberAddress: {
 			type: String,
 		},
 		memberDesc: {
@@ -86,7 +86,7 @@ const MemberScheme = new Schema(
 			type: Number,
 			default: 0,
 		},
-		memberBloks: {
+		memberBlocks: {
 			type: Number,
 			default: 0,
 		},
