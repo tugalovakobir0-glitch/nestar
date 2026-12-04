@@ -7,7 +7,6 @@ import { ApolloDriver } from '@nestjs/apollo';
 import { AppResolver } from './app.resolve.js';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
-import { AuthModule } from './component/auth/auth.module';
 
 @Module({
 	imports: [
@@ -20,7 +19,6 @@ import { AuthModule } from './component/auth/auth.module';
 		}),
 		ComponentsModule,
 		DatabaseModule,
-		AuthModule,
 	],
 	controllers: [AppController],
 	providers: [AppService, AppResolver],
