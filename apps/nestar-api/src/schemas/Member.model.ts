@@ -94,7 +94,7 @@ const MemberScheme = new Schema(
 			type: Date,
 		},
 	},
-	{ timestamps: true, collection: 'members' },
+	{ timestamps: true, collection: 'Member' },
 );
 
 export default MemberScheme;
