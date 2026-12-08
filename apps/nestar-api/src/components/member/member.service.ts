@@ -16,8 +16,10 @@ export class MemberService {
 			//TODO: AUZDICATION TOKEN
 			return result;
 		} catch (err) {
-			console.log('Error,service.model:', err);
-			throw new BadRequestException(err);
+			if (err instanceof Error) {
+				console.log('Error,service.model:', err.message);
+			}
+			throw new BadRequestException(Message.USED_MEMBER_NICK_OR_PHONE);
 		}
 	}
 	public async login(input: LoginInput): Promise<Member> {
