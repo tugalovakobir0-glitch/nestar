@@ -6,6 +6,7 @@ import { LoginInput, MemberInput } from '../../libs/dto/member/member.input';
 import { MemberStatus } from '../../libs/enums/member.enum';
 import { Message } from '../../libs/enums/common.enum';
 import { AuthService } from '../auth/auth.service';
+import { access } from 'fs';
 
 @Injectable()
 export class MemberService {
@@ -19,6 +20,8 @@ export class MemberService {
 		try {
 			const result = await this.memberModel.create(input);
 			//TODO: AUZDICATION TOKEN
+			result.accessToken = await this.authService.createToken(result);
+
 			return result;
 		} catch (err) {
 			if (err instanceof Error) {
@@ -44,6 +47,8 @@ export class MemberService {
 		const isMatch = await this.authService.comparePassword(input.memberPassword, response.memberPassword);
 
 		if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
+
+		response.accessToken = await this.authService.createToken(response);
 
 		return response;
 	}

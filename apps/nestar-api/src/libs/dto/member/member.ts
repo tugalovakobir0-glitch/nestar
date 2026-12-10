@@ -77,4 +77,8 @@ export class Member {
 
 	@Field(() => Date)
 	updatedAt: Date;
+	toObject: any;
+
+	@Field(() => String, { nullable: true })
+	accessToken?: string;
 }
