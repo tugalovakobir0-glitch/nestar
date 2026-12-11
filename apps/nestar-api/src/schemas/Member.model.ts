@@ -90,7 +90,7 @@ const MemberScheme = new Schema(
 			type: Number,
 			default: 0,
 		},
-		deletedAt: {
+		deleteAt: {
 			type: Date,
 		},
 	},

@@ -10,6 +10,7 @@ import { AuthGuard } from '../auth/guards/auth.guard';
 import type { ObjectId } from 'mongoose';
 import * as mongoose from 'mongoose';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { MemberUpdate } from '../../libs/dto/member/member.update';
 
 @Resolver()
 export class MemberResolver {
@@ -29,12 +30,17 @@ export class MemberResolver {
 	}
 	//**Authentication */
 	@UseGuards(AuthGuard)
-	@Mutation(() => String)
-	public async updateMember(@AuthMember('_id') memberId: ObjectId): Promise<string> {
+	@Mutation(() => Member)
+	public async updateMember(
+		@Args('input') input: MemberUpdate,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
 		console.log('Mutation: updateMember');
 		console.log(typeof memberId);
 		console.log('memberId:', memberId);
-		return this.memberService.updateMember();
+		delete input._id;
+
+		return this.memberService.updateMember(memberId, input);
 	}
 
 	//**TEST */
