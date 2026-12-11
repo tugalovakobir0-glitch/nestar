@@ -11,6 +11,7 @@ import type { ObjectId } from 'mongoose';
 import * as mongoose from 'mongoose';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { MemberUpdate } from '../../libs/dto/member/member.update';
+import { shapeIntoMongoObjectId } from '../../libs/config';
 
 @Resolver()
 export class MemberResolver {
@@ -62,10 +63,11 @@ export class MemberResolver {
 		return `hi ${authMember.memberNick}, you are ${authMember.memberType} (memberId:${authMember._id})`;
 	}
 
-	@Query(() => String)
-	public async getMember(): Promise<string> {
+	@Query(() => Member)
+	public async getMember(@Args('memberId') input: string): Promise<Member> {
+		const targetId = shapeIntoMongoObjectId(input);
 		console.log('Mutation: getMember');
-		return this.memberService.getMember();
+		return this.memberService.getMember(targetId);
 	}
 
 	//**ADMIN */
