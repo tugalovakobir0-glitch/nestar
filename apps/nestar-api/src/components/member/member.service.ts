@@ -86,7 +86,7 @@ export class MemberService {
 			const newView = await this.viewService.recordView(viewInput);
 			if (newView) {
 				await this.memberModel.findOneAndUpdate(search, { $inc: { memberViews: 1 } }, { new: true }).exec();
-				targetMember.memberViews++;
+				// targetMember.memberViews++;
 			}
 		}
 		return targetMember;
@@ -143,6 +143,7 @@ export class MemberService {
 			.exec();
 		console.log('result:', result);
 		if (!result) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
+
 		return result[0];
 	}
 

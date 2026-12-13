@@ -2,11 +2,16 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { LoggingInterceptor } from './libs/intercptor/Logging.interceptor';
+import { graphqlUploadExpress } from 'graphql-upload';
+import express from 'express';
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 	app.useGlobalPipes(new ValidationPipe());
 	app.useGlobalInterceptors(new LoggingInterceptor());
+	app.enableCors({ origin: true, credentials: true });
+	app.use(graphqlUploadExpress({ maxFieldSize: 15000000, maxFiles: 10 }));
+	app.use('/uploads', express.static('/uploads'));
 	await app.listen(process.env.PORT_API ?? 3007);
 }
 bootstrap();
