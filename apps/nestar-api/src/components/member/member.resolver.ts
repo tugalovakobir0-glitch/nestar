@@ -15,12 +15,11 @@ import { getSerialForImage, shapeIntoMongoObjectId, validMimeTypes } from '../..
 import { WithoutGuard } from '../auth/guards/without.guard';
 import { v4 as uuidv4 } from 'uuid';
 import * as path from 'path';
-
 import { Message } from '../../libs/enums/common.enum';
-
 import { GraphQLUpload } from 'graphql-upload';
 import type { FileUpload } from 'graphql-upload';
 import { createWriteStream } from 'fs';
+
 @Resolver()
 export class MemberResolver {
 	constructor(private readonly memberService: MemberService) {}
@@ -74,14 +73,14 @@ export class MemberResolver {
 	@Query(() => Member)
 	public async getMember(@Args('memberId') input: string, @AuthMember('_id') memberId: ObjectId): Promise<Member> {
 		const targetId = shapeIntoMongoObjectId(input);
-		console.log('Mutation: getMember');
+		console.log('Query: getMember');
 		return await this.memberService.getMember(memberId, targetId);
 	}
 
 	@UseGuards(WithoutGuard)
 	@Query(() => Members)
 	public async getAgents(@Args('input') input: AgentsInquary, @AuthMember('_id') memberId: ObjectId): Promise<Members> {
-		console.log('Mutation: getAgent');
+		console.log('Query: getAgent');
 		return await this.memberService.getAgents(memberId, input);
 	}
 
