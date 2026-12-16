@@ -5,6 +5,7 @@ import { availableAgentSort, availableMemberSort, availableOptions, availablePro
 import { Direction } from '../../enums/common.enum';
 import { PropertyLocation, PropertyStatus, PropertyType } from '../../enums/property.enum';
 import * as mongoose from 'mongoose';
+import type { ObjectId } from 'mongoose';
 
 @InputType()
 export class PropertyInput {
@@ -102,7 +103,7 @@ export class PeriodsRange {
 export class PISearch {
 	@IsOptional()
 	@Field(() => String, { nullable: true })
-	memberId?: Object;
+	memberId?: ObjectId;
 
 	@IsOptional()
 	@Field(() => [PropertyLocation], { nullable: true })
@@ -199,4 +200,41 @@ export class AgentPropertiesInquary {
 	@IsNotEmpty()
 	@Field(() => APISearch)
 	search: APISearch;
+}
+
+@InputType()
+export class ALPISearch {
+	@IsOptional()
+	@Field(() => PropertyStatus, { nullable: true })
+	propertyStatus?: PropertyStatus;
+
+	@IsOptional()
+	@Field(() => [PropertyLocation], { nullable: true })
+	propertyLocationList?: PropertyLocation[];
+}
+
+@InputType()
+export class AllPropertiesInquary {
+	@IsNotEmpty()
+	@Min(1)
+	@Field(() => Int)
+	page: number;
+
+	@IsNotEmpty()
+	@Min(1)
+	@Field(() => Int)
+	limit: number;
+
+	@IsOptional()
+	@IsIn(availableMemberSort)
+	@Field(() => String, { nullable: true })
+	sort?: string;
+
+	@IsOptional()
+	@Field(() => Direction, { nullable: true })
+	direction?: Direction;
+
+	@IsNotEmpty()
+	@Field(() => ALPISearch)
+	search: ALPISearch;
 }

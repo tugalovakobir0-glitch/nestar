@@ -1,7 +1,12 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { PropertyService } from './property.service';
 import { Properties, Property } from '../../libs/dto/property/property';
-import { AgentPropertiesInquary, PropertiesInquary, PropertyInput } from '../../libs/dto/property/property.input';
+import {
+	AgentPropertiesInquary,
+	AllPropertiesInquary,
+	PropertiesInquary,
+	PropertyInput,
+} from '../../libs/dto/property/property.input';
 import { MemberType } from '../../libs/enums/member.enum';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { UseGuards } from '@nestjs/common';
@@ -71,5 +76,19 @@ export class PropertyResolver {
 		console.log('Mutation: geAgentProperties');
 
 		return this.propertyService.geAgentProperties(memberId, input);
+	}
+
+	/** ADMIN **/
+
+	@Roles(MemberType.ADMIN)
+	@UseGuards(RolesGuard)
+	@Query((returns) => Properties)
+	public async getAllPropertiesByAdmin(
+		@Args('input') input: AllPropertiesInquary,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Properties> {
+		console.log('Mutation: geAllPropertiesByAdmin');
+
+		return this.propertyService.getAllPropertiesByAdmin(input);
 	}
 }
