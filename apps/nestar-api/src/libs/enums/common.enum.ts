@@ -5,7 +5,7 @@ export enum Message {
 	NO_DATA_FOUND = 'No data found!',
 	CREATE_FAILED = 'Create failed!',
 	UPDATE_FAILED = 'Update failed!',
-	REMOVED = 'Remove failed!',
+	REMOVE_FAILED = 'Remove failed!',
 	UPLOAD_FAILED = 'Upload failed!',
 	BAD_REQUEST = 'Bad Request',
 

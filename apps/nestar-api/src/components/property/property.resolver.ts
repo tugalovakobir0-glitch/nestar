@@ -91,4 +91,25 @@ export class PropertyResolver {
 
 		return this.propertyService.getAllPropertiesByAdmin(input);
 	}
+
+	@Roles(MemberType.ADMIN)
+	@UseGuards(RolesGuard)
+	@Mutation((returns) => Property)
+	public async updatePropertiesByAdmin(
+		@Args('input') input: PropertyUpdate,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Property> {
+		console.log('Mutation: updatePropertiesByAdmin');
+		input._id = shapeIntoMongoObjectId(input._id);
+		return this.propertyService.updatePropertyByAdmin(input);
+	}
+
+	@Roles(MemberType.ADMIN)
+	@UseGuards(RolesGuard)
+	@Mutation((returns) => Property)
+	public async removePropertiesByAdmin(@Args('propertyId') input: String): Promise<Property> {
+		console.log('Mutation: removePropertiesByAdmin');
+		const propertyId = shapeIntoMongoObjectId(input);
+		return this.propertyService.removePropertyByAdmin(propertyId);
+	}
 }
