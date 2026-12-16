@@ -70,5 +70,5 @@ export class PropertyInput {
 
 	@IsOptional()
 	@Field(() => PropertyStatus, { nullable: true })
-	propertyStatus: PropertyStatus;
+	propertyStatus?: PropertyStatus;
 }
