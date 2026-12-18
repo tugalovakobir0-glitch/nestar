@@ -112,7 +112,7 @@ export class BoardArticleService {
 		return result[0];
 	}
 
-	private async boardArticleStatsEditor(input: StatisticModifier): Promise<BoardArticle | null> {
+	public async boardArticleStatsEditor(input: StatisticModifier): Promise<BoardArticle | null> {
 		const { _id, targetKey, modefier } = input;
 		return await this.boardArticleModel
 			.findByIdAndUpdate(_id, { $inc: { [targetKey]: modefier } }, { new: true })

@@ -14,6 +14,7 @@ import { MemberModule } from '../member/member.module';
 		MemberModule,
 		ViewModule,
 	],
+	exports: [BoardArticleService],
 	providers: [BoardArticleResolver, BoardArticleService],
 })
 export class BoardArticleModule {}
