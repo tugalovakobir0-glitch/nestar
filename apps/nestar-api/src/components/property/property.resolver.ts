@@ -42,7 +42,7 @@ export class PropertyResolver {
 	): Promise<Property> {
 		console.log('Query: getProperty');
 		const propertyId = shapeIntoMongoObjectId(input);
-		return this.propertyService.getProperty(memberId, propertyId);
+		return await this.propertyService.getProperty(memberId, propertyId);
 	}
 
 	@Roles(MemberType.AGENT)
@@ -63,7 +63,7 @@ export class PropertyResolver {
 		@Args('propertyId') input: PropertiesInquary,
 		@AuthMember('_id') memberId: ObjectId,
 	): Promise<Properties> {
-		return this.propertyService.getProperties(memberId, input);
+		return await this.propertyService.getProperties(memberId, input);
 	}
 
 	@Roles(MemberType.AGENT)
@@ -75,7 +75,7 @@ export class PropertyResolver {
 	): Promise<Properties> {
 		console.log('Mutation: geAgentProperties');
 
-		return this.propertyService.geAgentProperties(memberId, input);
+		return await this.propertyService.geAgentProperties(memberId, input);
 	}
 
 	/** ADMIN **/

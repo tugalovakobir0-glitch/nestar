@@ -61,27 +61,21 @@ export class PropertyService {
 		targetProperty.memberData = await this.memberService.getMember(null, targetProperty.memberId);
 		return targetProperty;
 	}
-	public async propertyStatsEditor(input: StatisticModifier): Promise<Property | null> {
-		const { _id, targetKey, modefier } = input;
-		return await this.propertyModel
-			.findByIdAndUpdate({ _id }, { $inc: { [targetKey]: modefier } }, { new: true })
-			.exec();
-	}
 
 	public async updateProperty(input: PropertyUpdate, memberId: ObjectId): Promise<Property> {
-		let { propertyStatus, soldAt, deleteAt } = input;
+		let { propertyStatus, soldAt, deletedAt } = input;
 		const search: T = {
 			_id: input._id,
 			memberId: memberId,
 			propertyStatus: PropertyStatus.ACTIVE,
 		};
 
-		if (propertyStatus === PropertyStatus.SOLD) soldAt = moment().toDate();
-		else if (propertyStatus === PropertyStatus.DELETE) deleteAt = moment().toDate();
+		if (propertyStatus === PropertyStatus.SOLD) input.soldAt = moment().toDate();
+		else if (propertyStatus === PropertyStatus.DELETE) input.deletedAt = moment().toDate();
 
 		const result = await this.propertyModel.findByIdAndUpdate(search, input, { new: true }).exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
-		if (soldAt || deleteAt) {
+		if (soldAt || deletedAt) {
 			await this.memberService.memberStatsEditor({ _id: memberId, targetKey: 'memberProperties', modefier: -1 });
 		}
 		return result;
@@ -225,19 +219,19 @@ export class PropertyService {
 	}
 
 	public async updatePropertyByAdmin(input: PropertyUpdate): Promise<Property> {
-		let { propertyStatus, soldAt, deleteAt } = input;
+		let { propertyStatus, soldAt, deletedAt } = input;
 		const search: T = {
 			_id: input._id,
 
 			propertyStatus: PropertyStatus.ACTIVE,
 		};
 
-		if (propertyStatus === PropertyStatus.SOLD) soldAt = moment().toDate();
-		else if (propertyStatus === PropertyStatus.DELETE) deleteAt = moment().toDate();
+		if (propertyStatus === PropertyStatus.SOLD) input.soldAt = moment().toDate();
+		else if (propertyStatus === PropertyStatus.DELETE) input.deletedAt = moment().toDate();
 
 		const result = await this.propertyModel.findByIdAndUpdate(search, input, { new: true }).exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
-		if (soldAt || deleteAt) {
+		if (soldAt || deletedAt) {
 			await this.memberService.memberStatsEditor({ _id: result.memberId, targetKey: 'memberProperties', modefier: -1 });
 		}
 		return result;
@@ -252,5 +246,12 @@ export class PropertyService {
 		if (!result) throw new InternalServerErrorException(Message.REMOVE_FAILED);
 
 		return result;
+	}
+
+	private async propertyStatsEditor(input: StatisticModifier): Promise<Property | null> {
+		const { _id, targetKey, modefier } = input;
+		return await this.propertyModel
+			.findByIdAndUpdate({ _id }, { $inc: { [targetKey]: modefier } }, { new: true })
+			.exec();
 	}
 }

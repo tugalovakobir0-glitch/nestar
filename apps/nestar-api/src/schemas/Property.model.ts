@@ -100,7 +100,7 @@ const PropertySchema = new Schema(
 			type: Date,
 		},
 
-		deleteAt: {
+		deletedAt: {
 			type: Date,
 		},
 

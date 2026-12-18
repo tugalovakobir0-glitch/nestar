@@ -28,8 +28,6 @@ export class MemberResolver {
 		console.log('Mutation: signup');
 		console.log('input:', input);
 		return await this.memberService.signup(input);
-
-		throw new InternalServerErrorException();
 	}
 	@Mutation(() => Member)
 	public async login(@Args('input') input: LoginInput): Promise<Member> {

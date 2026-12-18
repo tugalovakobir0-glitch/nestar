@@ -71,7 +71,7 @@ export class PropertyUpdate {
 
 	soldAt?: Date;
 
-	deleteAt?: Date;
+	deletedAt?: Date;
 
 	memberId?: ObjectId;
 
