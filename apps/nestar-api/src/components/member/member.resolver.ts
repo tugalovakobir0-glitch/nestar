@@ -87,7 +87,7 @@ export class MemberResolver {
 	/**Authorization  ADMIN*/
 	@Roles(MemberType.ADMIN)
 	@UseGuards(RolesGuard)
-	@Mutation(() => Members)
+	@Query(() => Members)
 	public async getAllMembersByAdmin(@Args('input') input: AdminInquary): Promise<Members> {
 		return await this.memberService.getAllMembersByAdmin(input);
 	}

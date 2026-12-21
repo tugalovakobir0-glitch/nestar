@@ -49,7 +49,7 @@ export class BoardArticleResolver {
 	): Promise<BoardArticle> {
 		console.log('Mutation: updateBoardArticle');
 		input._id = shapeIntoMongoObjectId(input._id);
-		return this.boardArticleService.updateBoardArticle(input, memberId);
+		return await this.boardArticleService.updateBoardArticle(input, memberId);
 	}
 
 	@UseGuards(WithoutGuard)
@@ -72,7 +72,7 @@ export class BoardArticleResolver {
 	): Promise<BoardArticles> {
 		console.log('Mutation: geAllBoardArticlesByAdmin');
 
-		return this.boardArticleService.getAllBoardArticleByAdmin(input);
+		return await this.boardArticleService.getAllBoardArticleByAdmin(input);
 	}
 
 	@Roles(MemberType.ADMIN)
@@ -84,7 +84,7 @@ export class BoardArticleResolver {
 	): Promise<BoardArticle> {
 		console.log('Mutation: updateBoardArticleByAdmin');
 		input._id = shapeIntoMongoObjectId(input._id);
-		return this.boardArticleService.updateBoardArticleByAdmin(input);
+		return await this.boardArticleService.updateBoardArticleByAdmin(input);
 	}
 
 	@Roles(MemberType.ADMIN)
@@ -93,6 +93,6 @@ export class BoardArticleResolver {
 	public async removeBoardArticleByAdmin(@Args('propertyId') input: String): Promise<BoardArticle> {
 		console.log('Mutation: removeBoardArticleByAdmin');
 		const articleId = shapeIntoMongoObjectId(input);
-		return this.boardArticleService.removeBoardArticleByAdmin(articleId);
+		return await this.boardArticleService.removeBoardArticleByAdmin(articleId);
 	}
 }

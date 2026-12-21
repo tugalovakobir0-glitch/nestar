@@ -26,7 +26,7 @@ export class CommentResolver {
 	): Promise<Comment> {
 		console.log('Mutation: createComment');
 
-		return this.commentService.createComment(memberId, input);
+		return await this.commentService.createComment(memberId, input);
 	}
 
 	@UseGuards(AuthGuard)
@@ -37,7 +37,7 @@ export class CommentResolver {
 	): Promise<Comment> {
 		console.log('Mutation: updateComment');
 		input._id = shapeIntoMongoObjectId(input._id);
-		return this.commentService.updateComment(memberId, input);
+		return await this.commentService.updateComment(memberId, input);
 	}
 
 	@UseGuards(WithoutGuard)
@@ -48,7 +48,7 @@ export class CommentResolver {
 	): Promise<Comments> {
 		console.log('Mutation: getComments');
 		input.search.commentRefId = shapeIntoMongoObjectId(input.search.commentRefId);
-		return this.commentService.getComments(memberId, input);
+		return await this.commentService.getComments(memberId, input);
 	}
 
 	@Roles(MemberType.ADMIN)
@@ -57,6 +57,6 @@ export class CommentResolver {
 	public async removeCommentByAdmin(@Args('propertyId') input: String): Promise<Comment> {
 		console.log('Mutation: removeCommentByAdmin');
 		const commentId = shapeIntoMongoObjectId(input);
-		return this.commentService.removeCommentByAdmin(commentId);
+		return await this.commentService.removeCommentByAdmin(commentId);
 	}
 }
