@@ -34,3 +34,20 @@ export const lookupMember = {
 		as: 'memberData',
 	},
 };
+
+export const lookupFollowingData = {
+	$lookup: {
+		from: 'Member',
+		localField: 'followingId',
+		foreignField: '_id',
+		as: 'followingData',
+	},
+};
+export const lookupFollowerData = {
+	$lookup: {
+		from: 'Member',
+		localField: 'followerId',
+		foreignField: '_id',
+		as: 'followerData',
+	},
+};

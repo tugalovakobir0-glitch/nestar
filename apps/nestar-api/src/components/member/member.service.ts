@@ -14,6 +14,7 @@ import { ViewGroup } from '../../libs/enums/view.enum';
 import { LikeInput } from '../../libs/dto/like/like.input';
 import { LikeGroup } from '../../libs/enums/like.enum';
 import { LikeService } from '../like/like.service';
+import { Follower, Following, MeFollowed } from '../../libs/dto/follow/follow';
 
 @Injectable()
 export class MemberService {
@@ -22,6 +23,7 @@ export class MemberService {
 		private authService: AuthService,
 		private viewService: ViewService,
 		private likeService: LikeService,
+		@InjectModel('Follow') private readonly followrModel: Model<Follower | Following>,
 	) {}
 	public async signup(input: MemberInput): Promise<Member> {
 		//TODO: Hashing Password
@@ -182,6 +184,17 @@ export class MemberService {
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 		return result;
 	}
+	public async checkSubcription(followerId: ObjectId, followingId: ObjectId): Promise<MeFollowed[]> {
+		const result = await this.followrModel
+			.findOne({
+				followerId: followerId,
+				followingId: followingId,
+			})
+			.exec();
+
+		return result ? [{ followerId: followerId, followingId: followingId, myFollowing: true }] : [];
+	}
+
 	public async memberStatsEditor(input: StatisticModifier): Promise<Member | null> {
 		const { _id, targetKey, modefier } = input;
 		return await this.memberModel.findByIdAndUpdate({ _id }, { $inc: { [targetKey]: modefier } }, { new: true }).exec();
