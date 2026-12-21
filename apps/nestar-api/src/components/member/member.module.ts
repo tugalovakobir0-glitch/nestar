@@ -6,9 +6,10 @@ import MemberScheme from '../../schemas/Member.model';
 import { AuthService } from '../auth/auth.service';
 import { AuthModule } from '../auth/auth.module';
 import { ViewModule } from '../view/view.module';
+import { LikeModule } from '../like/like.module';
 
 @Module({
-	imports: [MongooseModule.forFeature([{ name: 'Member', schema: MemberScheme }]), AuthModule, ViewModule],
+	imports: [MongooseModule.forFeature([{ name: 'Member', schema: MemberScheme }]), AuthModule, ViewModule, LikeModule],
 	providers: [MemberResolver, MemberService],
 	exports: [MemberService],
 })
