@@ -15,6 +15,7 @@ import { LikeInput } from '../../libs/dto/like/like.input';
 import { LikeGroup } from '../../libs/enums/like.enum';
 import { LikeService } from '../like/like.service';
 import { Follower, Following, MeFollowed } from '../../libs/dto/follow/follow';
+import { lookupAuthMemberLiked } from '../../libs/config';
 
 @Injectable()
 export class MemberService {
@@ -96,9 +97,21 @@ export class MemberService {
 			}
 			const likeInput = { memberId: memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER };
 
-			targetMember.meliked = await this.likeService.checkLikeExistense(likeInput);
+			targetMember.meLiked = await this.likeService.checkLikeExistense(likeInput);
+			targetMember.meFollowed = await this.checkSubcription(memberId, targetId);
 		}
 		return targetMember;
+	}
+
+	private async checkSubcription(followerId: ObjectId, followingId: ObjectId): Promise<MeFollowed[]> {
+		const result = await this.followrModel
+			.findOne({
+				followerId: followerId,
+				followingId: followingId,
+			})
+			.exec();
+
+		return result ? [{ followerId: followerId, followingId: followingId, myFollowing: true }] : [];
 	}
 	public async getAgents(memberId: ObjectId, input: AgentsInquary): Promise<Members> {
 		const { text } = input.search;
@@ -112,7 +125,7 @@ export class MemberService {
 				{ $sort: sort },
 				{
 					$facet: {
-						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }],
+						list: [{ $skip: (input.page - 1) * input.limit }, { $limit: input.limit }, lookupAuthMemberLiked(memberId)],
 						meteCounter: [
 							{
 								$count: 'total',
@@ -183,16 +196,6 @@ export class MemberService {
 			.exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 		return result;
-	}
-	public async checkSubcription(followerId: ObjectId, followingId: ObjectId): Promise<MeFollowed[]> {
-		const result = await this.followrModel
-			.findOne({
-				followerId: followerId,
-				followingId: followingId,
-			})
-			.exec();
-
-		return result ? [{ followerId: followerId, followingId: followingId, myFollowing: true }] : [];
 	}
 
 	public async memberStatsEditor(input: StatisticModifier): Promise<Member | null> {

@@ -64,7 +64,7 @@ export class BoardArticleService {
 			//meLiked
 
 			const likeInput = { memberId: memberId, likeRefId: articleId, likeGroup: LikeGroup.ARTICLE };
-			targetBoardArticle.meliked = await this.likeService.checkLikeExistense(likeInput);
+			targetBoardArticle.meLiked = await this.likeService.checkLikeExistense(likeInput);
 		}
 
 		return targetBoardArticle;

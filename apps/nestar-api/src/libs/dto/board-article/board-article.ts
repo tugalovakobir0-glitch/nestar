@@ -44,7 +44,7 @@ export class BoardArticle {
 
 	/** from aggregation **/
 	@Field(() => [MeLiked], { nullable: true })
-	meliked?: MeLiked[];
+	meLiked?: MeLiked[];
 
 	@Field(() => Member, { nullable: true })
 	memberData?: Member;

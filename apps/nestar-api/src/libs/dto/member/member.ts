@@ -85,7 +85,7 @@ export class Member {
 	accessToken?: string;
 
 	@Field(() => [MeLiked], { nullable: true })
-	meliked?: MeLiked[];
+	meLiked?: MeLiked[];
 
 	@Field(() => [MeFollowed], { nullable: true })
 	meFollowed?: MeFollowed[];
