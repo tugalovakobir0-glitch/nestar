@@ -238,3 +238,16 @@ export class AllPropertiesInquary {
 	@Field(() => ALPISearch)
 	search: ALPISearch;
 }
+
+@InputType()
+export class OrdinaryInquary {
+	@IsNotEmpty()
+	@Min(1)
+	@Field(() => Int)
+	page: number;
+
+	@IsNotEmpty()
+	@Min(1)
+	@Field(() => Int)
+	limit: number;
+}

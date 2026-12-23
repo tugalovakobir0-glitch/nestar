@@ -4,6 +4,7 @@ import { Properties, Property } from '../../libs/dto/property/property';
 import {
 	AgentPropertiesInquary,
 	AllPropertiesInquary,
+	OrdinaryInquary,
 	PropertiesInquary,
 	PropertyInput,
 } from '../../libs/dto/property/property.input';
@@ -64,7 +65,28 @@ export class PropertyResolver {
 		@Args('propertyId') input: PropertiesInquary,
 		@AuthMember('_id') memberId: ObjectId,
 	): Promise<Properties> {
+		console.log('Quary: updateProperty');
 		return await this.propertyService.getProperties(memberId, input);
+	}
+
+	@UseGuards(AuthGuard)
+	@Query(() => Properties)
+	public async getFavorites(
+		@Args('input') input: OrdinaryInquary,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Properties> {
+		console.log('Quary: getFavorites');
+		return await this.propertyService.getFavorites(memberId, input);
+	}
+
+	@UseGuards(AuthGuard)
+	@Query(() => Properties)
+	public async getVisited(
+		@Args('input') input: OrdinaryInquary,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Properties> {
+		console.log('Quary: getVisited');
+		return await this.propertyService.getVisited(memberId, input);
 	}
 
 	@Roles(MemberType.AGENT)

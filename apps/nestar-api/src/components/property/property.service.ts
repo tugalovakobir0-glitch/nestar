@@ -6,6 +6,7 @@ import { Direction, Message } from '../../libs/enums/common.enum';
 import {
 	AgentPropertiesInquary,
 	AllPropertiesInquary,
+	OrdinaryInquary,
 	PropertiesInquary,
 	PropertyInput,
 } from '../../libs/dto/property/property.input';
@@ -21,6 +22,7 @@ import { lookupAuthMemberLiked, lookupMember, shapeIntoMongoObjectId } from '../
 import { LikeService } from '../like/like.service';
 import { LikeInput } from '../../libs/dto/like/like.input';
 import { LikeGroup } from '../../libs/enums/like.enum';
+import { asyncWrapProviders } from 'async_hooks';
 
 @Injectable()
 export class PropertyService {
@@ -156,6 +158,14 @@ export class PropertyService {
 				return { [ele]: true };
 			});
 		}
+	}
+
+	public async getFavorites(memberId: ObjectId, input: OrdinaryInquary): Promise<Properties> {
+		return await this.likeService.getFavoriteProperties(memberId, input);
+	}
+
+	public async getVisited(memberId: ObjectId, input: OrdinaryInquary): Promise<Properties> {
+		return await this.likeService.getFavoriteProperties(memberId, input);
 	}
 
 	public async geAgentProperties(memberId: ObjectId, input: AgentPropertiesInquary): Promise<Properties> {
