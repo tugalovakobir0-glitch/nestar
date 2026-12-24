@@ -83,7 +83,7 @@ export class PropertyService {
 		if (propertyStatus === PropertyStatus.SOLD) input.soldAt = moment().toDate();
 		else if (propertyStatus === PropertyStatus.DELETE) input.deletedAt = moment().toDate();
 
-		const result = await this.propertyModel.findByIdAndUpdate(search, input, { new: true }).exec();
+		const result = await this.propertyModel.findOneAndUpdate(search, input, { new: true }).exec();
 		if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 		if (soldAt || deletedAt) {
 			await this.memberService.memberStatsEditor({ _id: memberId, targetKey: 'memberProperties', modefier: -1 });
@@ -165,7 +165,7 @@ export class PropertyService {
 	}
 
 	public async getVisited(memberId: ObjectId, input: OrdinaryInquary): Promise<Properties> {
-		return await this.likeService.getFavoriteProperties(memberId, input);
+		return await this.viewService.getVisitedPoperties(memberId, input);
 	}
 
 	public async geAgentProperties(memberId: ObjectId, input: AgentPropertiesInquary): Promise<Properties> {

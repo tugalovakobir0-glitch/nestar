@@ -26,7 +26,7 @@ export class ViewService {
 		return await this.viewModel.findOne(search).exec();
 	}
 
-	public async getFavoriteProperties(memberId: ObjectId, input: OrdinaryInquary): Promise<Properties> {
+	public async getVisitedPoperties(memberId: ObjectId, input: OrdinaryInquary): Promise<Properties> {
 		const { page, limit } = input;
 		const match: T = { viewGroup: ViewGroup.PROPERTY, memberId: memberId };
 
