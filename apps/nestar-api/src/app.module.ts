@@ -9,6 +9,7 @@ import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
 import { error } from 'console';
 import { T } from './libs/types/common.js';
+import { SocketModule } from './socket/socket.module';
 
 @Module({
 	imports: [
@@ -34,6 +35,7 @@ import { T } from './libs/types/common.js';
 		}),
 		ComponentsModule,
 		DatabaseModule,
+		SocketModule,
 	],
 	controllers: [AppController],
 	providers: [AppService, AppResolver],
